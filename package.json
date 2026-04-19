@@ -8,6 +8,8 @@
     "dev": "nodemon src/index.js"
   },
   "dependencies": {
+    "@babel/parser": "^7.29.2",
+    "@babel/traverse": "^7.29.0",
     "@google/generative-ai": "^0.21.0",
     "better-sqlite3": "^9.4.3",
     "chokidar": "^3.6.0",

@@ -15,6 +15,8 @@ const chatRoute = require('./routes/chat');
 const gatewayRoute = require('./routes/gateway');
 const sessionRoute = require('./routes/session');
 const decisionsRoute = require('./routes/decisions');
+const perspectivesRoute = require('./routes/perspectives');
+const reportRoute = require('./routes/report');
 
 // Ensure upload directory exists
 if (!fs.existsSync(UPLOAD_DIR)) {
@@ -88,6 +90,9 @@ analysisRoute.setGetProjectId(getCurrentProjectId);
 chatRoute.setGetProjectId(getCurrentProjectId);
 sessionRoute.setGetProjectId(getCurrentProjectId);
 decisionsRoute.setGetProjectId(getCurrentProjectId);
+perspectivesRoute.setGetProjectId(getCurrentProjectId);
+// Report doesn't strictly need project ID injection if we pull from DB directly, but good practice
+if (reportRoute.setGetProjectId) reportRoute.setGetProjectId(getCurrentProjectId);
 
 // Override project load to capture projectId
 const originalProjectRouter = projectRoute.router;
@@ -118,6 +123,8 @@ app.use('/api/chat', chatRoute.router);
 app.use('/api/gateway', gatewayRoute.router);
 app.use('/api/session', sessionRoute.router);
 app.use('/api/decisions', decisionsRoute.router);
+app.use('/api/perspectives', perspectivesRoute.router);
+app.use('/api/report', reportRoute.router);
 
 // Health check
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
@@ -125,5 +132,6 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 server.listen(PORT, () => {
   console.log(`\n🧠 CodeBrain backend running on http://localhost:${PORT}`);
   console.log(`⚡ WebSocket server on ws://localhost:${PORT}`);
-  console.log(`🔌 AI Gateway active — auto-failover across free providers\n`);
+  console.log(`🔌 AI Gateway active — auto-failover across free providers`);
+  console.log(`🔬 10 Perspective Lenses loaded\n`);
 });

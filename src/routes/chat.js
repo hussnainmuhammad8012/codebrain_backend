@@ -51,15 +51,38 @@ router.post('/', async (req, res) => {
   const projectId = getCurrentProjectId ? getCurrentProjectId() : null;
   if (!projectId) return res.status(400).json({ error: 'No project loaded' });
 
-  const { message, history = [], preferredProvider, activeFileId, mode, canvasSubMode = 'full' } = req.body;
+  const { message, history = [], preferredProvider, activeFileId, mode, canvasSubMode = 'full', perspectiveId, focusedProject } = req.body;
   if (!message) return res.status(400).json({ error: 'message is required' });
 
-  const graphData = loadGraph(projectId);
+  let graphData = loadGraph(projectId);
   if (!graphData) return res.status(404).json({ error: 'Graph not found' });
+
+  // Filter by focusedProject if provided
+  if (focusedProject) {
+    const prefix = focusedProject + '/';
+    graphData.nodes = graphData.nodes.filter(n => n.relativePath.startsWith(prefix));
+    graphData.edges = graphData.edges.filter(e => e.source.startsWith(prefix) && e.target.startsWith(prefix));
+  }
 
   let systemPrompt = '';
 
-  if (mode === 'canvas') {
+  // If a perspective is active, use its specialized context
+  if (perspectiveId && perspectiveId !== 'dependency') {
+    try {
+      const { getPerspective } = require('../perspectives/registry');
+      const perspective = getPerspective(perspectiveId);
+      if (perspective && perspective.analyze) {
+        const result = perspective.analyze(graphData.nodes, graphData.edges, graphData.metadata || {}, graphData.project.path);
+        if (result.chatContext) {
+          systemPrompt = `You are CodeBrain, an expert AI code analyst. You are currently viewing the "${perspective.name}" perspective of a codebase.\n\n${result.chatContext}`;
+        }
+      }
+    } catch (e) {
+      console.warn('Perspective chat context failed:', e.message);
+    }
+  }
+
+  if (!systemPrompt && mode === 'canvas') {
     // Generate specialized Canvas/Architecture metadata context
     const nodeIds = graphData.nodes.map(n => n.id);
     const m = graphData.metadata || {};

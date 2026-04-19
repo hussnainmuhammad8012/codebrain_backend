@@ -1,0 +1,617 @@
+{
+  "dependency": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "languageCounts": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domainCounts": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "nucleus": [
+        {
+          "id": "config/config.js",
+          "centrality": 100,
+          "domain": "config"
+        },
+        {
+          "id": "utils/ApiError.js",
+          "centrality": 54,
+          "domain": "util"
+        },
+        {
+          "id": "models/plugins/index.js",
+          "centrality": 47,
+          "domain": "database"
+        },
+        {
+          "id": "validations/custom.validation.js",
+          "centrality": 41,
+          "domain": "auth"
+        },
+        {
+          "id": "models/plugins/paginate.plugin.js",
+          "centrality": 40,
+          "domain": "database"
+        }
+      ],
+      "bridges": [
+        {
+          "id": "utils/ApiError.js",
+          "bridgeScore": 100,
+          "domain": "util"
+        },
+        {
+          "id": "config/config.js",
+          "bridgeScore": 80,
+          "domain": "config"
+        },
+        {
+          "id": "routes/v1/index.js",
+          "bridgeScore": 67,
+          "domain": "api"
+        },
+        {
+          "id": "app.js",
+          "bridgeScore": 65,
+          "domain": "core"
+        },
+        {
+          "id": "routes/v1/auth.route.js",
+          "bridgeScore": 60,
+          "domain": "auth"
+        }
+      ],
+      "componentCount": 2,
+      "dangerFiles": [
+        {
+          "id": "config/config.js",
+          "dangerScore": 94,
+          "centrality": 100
+        },
+        {
+          "id": "utils/ApiError.js",
+          "dangerScore": 76,
+          "centrality": 54
+        },
+        {
+          "id": "models/plugins/index.js",
+          "dangerScore": 40,
+          "centrality": 47
+        },
+        {
+          "id": "models/token.model.js",
+          "dangerScore": 32,
+          "centrality": 30
+        },
+        {
+          "id": "config/tokens.js",
+          "dangerScore": 31,
+          "centrality": 39
+        },
+        {
+          "id": "models/index.js",
+          "dangerScore": 31,
+          "centrality": 28
+        },
+        {
+          "id": "controllers/user.controller.js",
+          "dangerScore": 28,
+          "centrality": 12
+        },
+        {
+          "id": "services/index.js",
+          "dangerScore": 28,
+          "centrality": 19
+        },
+        {
+          "id": "app.js",
+          "dangerScore": 26,
+          "centrality": 8
+        },
+        {
+          "id": "config/roles.js",
+          "dangerScore": 26,
+          "centrality": 33
+        }
+      ],
+      "totalInDegree": 75
+    },
+    "context": "DEPENDENCY PERSPECTIVE CONTEXT:\nYou are analyzing the dependency structure of this codebase.\n\nSTATS: 39 files, 75 dependency links, 1 orphaned files.\n..."
+  },
+  "architecture": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "layerCounts": {
+        "presentation": 13,
+        "infrastructure": 7,
+        "businessLogic": 10,
+        "dataAccess": 9
+      },
+      "violationCount": 6,
+      "violations": [
+        {
+          "source": "index.js",
+          "target": "app.js",
+          "sourceLayer": "dataAccess",
+          "targetLayer": "presentation"
+        },
+        {
+          "source": "middlewares/error.js",
+          "target": "utils/ApiError.js",
+          "sourceLayer": "dataAccess",
+          "targetLayer": "businessLogic"
+        },
+        {
+          "source": "models/token.model.js",
+          "target": "models/plugins/index.js",
+          "sourceLayer": "dataAccess",
+          "targetLayer": "presentation"
+        },
+        {
+          "source": "models/user.model.js",
+          "target": "models/plugins/index.js",
+          "sourceLayer": "dataAccess",
+          "targetLayer": "presentation"
+        },
+        {
+          "source": "services/token.service.js",
+          "target": "utils/ApiError.js",
+          "sourceLayer": "dataAccess",
+          "targetLayer": "businessLogic"
+        },
+        {
+          "source": "services/user.service.js",
+          "target": "utils/ApiError.js",
+          "sourceLayer": "dataAccess",
+          "targetLayer": "businessLogic"
+        }
+      ],
+      "layerColors": {
+        "presentation": "#3b82f6",
+        "businessLogic": "#8b5cf6",
+        "dataAccess": "#10b981",
+        "infrastructure": "#f59e0b"
+      }
+    },
+    "context": "ARCHITECTURE LAYERS PERSPECTIVE CONTEXT:\nYou are analyzing the architectural layer structure of this codebase.\n\nLAYER DISTRIBUTION:\n- Presentation Lay..."
+  },
+  "dataflow": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "roleCounts": {
+        "transform": 19,
+        "validation": 7,
+        "entry": 7,
+        "storage": 6
+      },
+      "entryPoints": [
+        "controllers/auth.controller.js",
+        "controllers/index.js",
+        "controllers/user.controller.js",
+        "routes/v1/auth.route.js",
+        "routes/v1/docs.route.js",
+        "routes/v1/index.js",
+        "routes/v1/user.route.js"
+      ],
+      "storagePoints": [
+        "models/index.js",
+        "models/plugins/index.js",
+        "models/plugins/paginate.plugin.js",
+        "models/plugins/toJSON.plugin.js",
+        "models/token.model.js",
+        "models/user.model.js"
+      ],
+      "dataRoleColors": {
+        "entry": "#22c55e",
+        "validation": "#eab308",
+        "transform": "#3b82f6",
+        "storage": "#a855f7",
+        "output": "#f97316"
+      }
+    },
+    "context": "DATA FLOW PERSPECTIVE CONTEXT:\nYou are analyzing how data flows through this codebase.\n\nDATA ROLE DISTRIBUTION:\n- Entry Points (API routes, event list..."
+  },
+  "portal": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "portalCounts": {
+        "shared": 33,
+        "user": 6
+      },
+      "sharedServices": [],
+      "crossPortalEdgeCount": 0,
+      "portalColors": {
+        "admin": "#ef4444",
+        "user": "#3b82f6",
+        "employee": "#8b5cf6",
+        "partner": "#f59e0b",
+        "public": "#22c55e",
+        "shared": "#6b7280"
+      }
+    },
+    "context": "PORTAL & ROLE IMPACT PERSPECTIVE CONTEXT:\nYou are analyzing the multi-portal architecture of this application.\n\nDETECTED PORTALS:\n- shared: 33 files\n-..."
+  },
+  "apiContract": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "totalEndpoints": 0,
+      "totalCallers": 0,
+      "matchedContracts": 0,
+      "unmatchedCallers": 0,
+      "endpoints": [],
+      "callers": []
+    },
+    "context": "API CONTRACT MAP PERSPECTIVE CONTEXT:\nYou are analyzing the API contract surface of this application.\n\nDETECTED ENDPOINTS (0):\n\n\nFRONTEND API CALLERS ..."
+  },
+  "stateManagement": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "storeFiles": [],
+      "readerCount": 0,
+      "writerCount": 0,
+      "couplingHotspots": 0
+    },
+    "context": "STATE MANAGEMENT PERSPECTIVE CONTEXT:\nYou are analyzing the state management architecture.\n\nDETECTED STORES (0):\nNone detected\n\nREADERS (components re..."
+  },
+  "security": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "totalRoutes": 0,
+      "protectedRoutes": 0,
+      "unprotectedRoutes": 0,
+      "coveragePercent": 100,
+      "unprotectedList": []
+    },
+    "context": "SECURITY BOUNDARY PERSPECTIVE CONTEXT:\nYou are analyzing the security posture of this application.\n\nROUTE SECURITY COVERAGE: 100% (0/0 routes protecte..."
+  },
+  "risk": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "averageRiskScore": 49,
+      "topRiskyFiles": [
+        {
+          "id": "config/config.js",
+          "path": "config/config.js",
+          "riskScore": 73,
+          "factors": [
+            "High centrality (100/100)",
+            "No test coverage detected",
+            "Bridge module (80/100)"
+          ]
+        },
+        {
+          "id": "utils/ApiError.js",
+          "path": "utils/ApiError.js",
+          "riskScore": 57,
+          "factors": [
+            "No test coverage detected",
+            "Bridge module (100/100)"
+          ]
+        },
+        {
+          "id": "models/plugins/index.js",
+          "path": "models/plugins/index.js",
+          "riskScore": 55,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "models/plugins/paginate.plugin.js",
+          "path": "models/plugins/paginate.plugin.js",
+          "riskScore": 54,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "models/plugins/toJSON.plugin.js",
+          "path": "models/plugins/toJSON.plugin.js",
+          "riskScore": 54,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "services/token.service.js",
+          "path": "services/token.service.js",
+          "riskScore": 54,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "validations/custom.validation.js",
+          "path": "validations/custom.validation.js",
+          "riskScore": 54,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "models/user.model.js",
+          "path": "models/user.model.js",
+          "riskScore": 53,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "config/tokens.js",
+          "path": "config/tokens.js",
+          "riskScore": 52,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "models/token.model.js",
+          "path": "models/token.model.js",
+          "riskScore": 52,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "services/user.service.js",
+          "path": "services/user.service.js",
+          "riskScore": 52,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "routes/v1/auth.route.js",
+          "path": "routes/v1/auth.route.js",
+          "riskScore": 51,
+          "factors": [
+            "No test coverage detected",
+            "Bridge module (60/100)"
+          ]
+        },
+        {
+          "id": "services/auth.service.js",
+          "path": "services/auth.service.js",
+          "riskScore": 51,
+          "factors": [
+            "No test coverage detected"
+          ]
+        },
+        {
+          "id": "app.js",
+          "path": "app.js",
+          "riskScore": 50,
+          "factors": [
+            "No test coverage detected",
+            "Bridge module (65/100)"
+          ]
+        },
+        {
+          "id": "config/roles.js",
+          "path": "config/roles.js",
+          "riskScore": 50,
+          "factors": [
+            "No test coverage detected"
+          ]
+        }
+      ],
+      "testCoverage": {
+        "covered": 0,
+        "total": 39,
+        "percent": 0
+      }
+    },
+    "context": "RISK & QUALITY HEATMAP PERSPECTIVE CONTEXT:\nYou are analyzing risk levels across the codebase.\n\nOVERALL: Average risk score: 49/100 across 39 files.\nT..."
+  },
+  "communication": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "communicatorCount": 0,
+      "protocolCounts": {},
+      "eventMap": [],
+      "communicators": []
+    },
+    "context": "COMMUNICATION & EVENT MAP PERSPECTIVE CONTEXT:\nYou are analyzing how different parts of this application communicate beyond direct imports.\n\nPROTOCOLS..."
+  },
+  "temporal": {
+    "nodes": 39,
+    "stats": {
+      "totalFiles": 39,
+      "totalEdges": 75,
+      "orphanCount": 1,
+      "languages": {
+        "javascript": 38,
+        "yaml": 1
+      },
+      "domains": {
+        "core": 3,
+        "config": 5,
+        "auth": 9,
+        "api": 8,
+        "ui": 1,
+        "util": 4,
+        "database": 5,
+        "service": 2,
+        "state": 2
+      },
+      "hasGitData": false,
+      "hotspots": [],
+      "staleCount": 0,
+      "recentCount": 0,
+      "dangerousHotspotCount": 0
+    },
+    "context": "TEMPORAL EVOLUTION PERSPECTIVE CONTEXT:\nNo git history available for this project. The temporal perspective requires a .git directory.\nRecommend the u..."
+  }
+}

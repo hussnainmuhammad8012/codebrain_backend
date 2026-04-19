@@ -149,46 +149,83 @@ function setBroadcast(fn) { broadcastFn = fn; }
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 if (!fs.existsSync(CLONE_DIR)) fs.mkdirSync(CLONE_DIR, { recursive: true });
 
-// POST /api/project/load - Load project from local path
+// POST /api/project/load - Load project from local path(s)
 router.post('/load', (req, res) => {
-  const { projectPath } = req.body;
+  const { projectPath, projectPaths } = req.body;
 
-  if (!projectPath) {
-    return res.status(400).json({ error: 'projectPath is required' });
+  // Support array of paths (multi-repo) or single path
+  const pathsToLoad = projectPaths || (projectPath ? [projectPath] : []);
+
+  if (!pathsToLoad || pathsToLoad.length === 0) {
+    return res.status(400).json({ error: 'projectPath or projectPaths is required' });
   }
 
-  const absolutePath = path.resolve(projectPath);
-
-  if (!fs.existsSync(absolutePath)) {
-    return res.status(404).json({ error: `Path not found: ${absolutePath}` });
-  }
+  let allParsedFiles = [];
+  let allErrors = [];
+  let validPaths = [];
+  let mainProjectName = '';
 
   try {
-    console.log(`Scanning project: ${absolutePath}`);
-    const { parsedFiles, errors } = scanProject(absolutePath);
-    console.log(`Parsed ${parsedFiles.length} files. Errors: ${errors.length}`);
+    for (const p of pathsToLoad) {
+      const absolutePath = path.resolve(p);
+      if (fs.existsSync(absolutePath)) {
+        console.log(`Scanning project: ${absolutePath}`);
+        const { parsedFiles, errors } = scanProject(absolutePath);
+        
+        // Ensure relative paths stay distinct across repos
+        const baseName = path.basename(absolutePath);
+        if (!mainProjectName) mainProjectName = baseName;
 
-    const { nodes, edges, metadata } = buildGraph(parsedFiles);
+        // Prefix relativePaths with repo name to prevent collisions if it's a multi-repo load
+        if (pathsToLoad.length > 1) {
+          parsedFiles.forEach(f => {
+            f.relativePath = `${baseName}/${f.relativePath}`;
+            // id also needs to be reprefixed if it's based on relative path
+            f.id = `${baseName}/${f.id}`;
+          });
+        }
+        
+        allParsedFiles = allParsedFiles.concat(parsedFiles);
+        allErrors = allErrors.concat(errors);
+        validPaths.push(absolutePath);
+      } else {
+        console.warn(`Skipping invalid path: ${absolutePath}`);
+      }
+    }
 
-    const projectName = path.basename(absolutePath);
-    const projectId = saveGraph(absolutePath, projectName, nodes, edges, 'local', metadata);
+    if (validPaths.length === 0) {
+      return res.status(404).json({ error: 'No valid paths found' });
+    }
+
+    console.log(`Parsed ${allParsedFiles.length} files total. Errors: ${allErrors.length}`);
+
+    const { nodes, edges, metadata } = buildGraph(allParsedFiles);
+
+    // Use the first repo's path + " and others" if multi, or just the main one
+    const mergedPathStr = validPaths.join(',');
+    const projectName = validPaths.length > 1 ? `${mainProjectName} (Multi-Repo)` : mainProjectName;
+    const portals = validPaths.map(p => path.basename(p));
+    
+    const projectId = saveGraph(mergedPathStr, projectName, nodes, edges, 'local', metadata);
 
     currentProjectId = projectId;
-    currentProjectPath = absolutePath;
+    currentProjectPath = validPaths[0]; // primary path for backward compat
 
-    startWatcher(absolutePath, projectId, broadcastFn);
+    // Start a watcher for each repository
+    validPaths.forEach(p => startWatcher(p, projectId, broadcastFn));
 
     res.json({
       success: true,
       projectId,
       projectName,
-      projectPath: absolutePath,
+      projectPaths: validPaths,
+      portals,
       sourceType: 'local',
       stats: {
         totalFiles: nodes.length,
         totalEdges: edges.length,
         orphanCount: nodes.filter(n => n.isOrphan).length,
-        errors: errors.length,
+        errors: allErrors.length,
       },
       techStack: metadata?.languageCounts || {},
       domains: metadata?.domainCounts || {},
@@ -366,6 +403,7 @@ router.get('/status', (req, res) => {
     status: graphData.project.status,
     goal: graphData.project.goal,
     techStack: graphData.project.tech_stack ? JSON.parse(graphData.project.tech_stack) : {},
+    portals: graphData.project.path.split(',').map(p => path.basename(p)),
     stats: {
       totalFiles: graphData.nodes.length,
       totalEdges: graphData.edges.length,

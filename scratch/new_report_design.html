@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeBrain Global Health Audit — Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --card-bg: rgba(17, 25, 40, 0.75);
+      --border: rgba(255, 255, 255, 0.1);
+      --primary: #64ffda;
+      --secondary: #8b5cf6;
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+      --danger: #ff4d4d;
+      --warning: #f59e0b;
+      --success: #10b981;
+    }
+    
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 60px;
+      background: radial-gradient(circle at top, rgba(100, 255, 218, 0.05) 0%, transparent 70%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 180deg at 50% 50%, var(--primary) 0deg, transparent 360deg);
+      opacity: 0.03;
+      animation: rotate 20s linear infinite;
+    }
+    
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    
+    .logo { font-size: 64px; margin-bottom: 16px; }
+    h1 { font-size: 42px; margin: 0; letter-spacing: -1px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { font-size: 18px; color: var(--text-dim); margin-top: 8px; }
+    
+    .metadata {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 32px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    
+    .metadata span b { color: var(--text); }
+    
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 60px; }
+    
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s;
+    }
+    
+    .card:hover { transform: translateY(-4px); border-color: rgba(100, 255, 218, 0.2); }
+    
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .card-icon { font-size: 24px; }
+    .card h3 { margin: 0; font-size: 20px; color: #fff; }
+    
+    .metric-hero { font-size: 48px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .metric-label { font-size: 14px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+    
+    .risk-bar-container { width: 100%; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; margin: 12px 0; overflow: hidden; }
+    .risk-bar { height: 100%; border-radius: 4px; }
+    
+    .list { margin: 0; padding: 0; list-style: none; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .list-item:last-child { border-bottom: none; }
+    
+    .item-path { 
+      font-family: 'JetBrains Mono', monospace; 
+      font-size: 13px; 
+      color: var(--text-dim); 
+      overflow: hidden; 
+      text-overflow: ellipsis; 
+      white-space: nowrap; 
+      flex: 1;
+      min-width: 0;
+      margin-right: 16px;
+    }
+    .item-value { font-weight: 600; font-size: 13px; white-space: nowrap; }
+    
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .badge-exposed { background: rgba(255, 77, 77, 0.1); color: var(--danger); border: 1px solid rgba(255, 77, 77, 0.2); }
+    .badge-protected { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
+    
+    .footer { text-align: center; color: var(--text-dim); font-size: 14px; margin-top: 80px; padding-bottom: 40px; }
+    
+    @media print {
+      body { background: #fff; color: #000; }
+      .card { break-inside: avoid; border: 1px solid #ddd; background: #fff; color: #000; box-shadow: none; }
+      h1, h3 { color: #000 !important; -webkit-text-fill-color: #000 !important; }
+      .container { padding: 0; max-width: 100%; }
+      header { border: 1px solid #eee; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">🧠</div>
+      <h1>CodeBrain Intelligence Audit</h1>
+      <div class="subtitle">Global Software Health & Architectural Integrity Report</div>
+      <div class="metadata">
+        <span>Project: <b>NeuroStack EHR</b></span>
+        <span>Date: <b>2026-04-20</b></span>
+        <span>Files: <b>1,847</b></span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Risk Overview -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">🎯</span>
+          <h3>Critical Risk Hotspots</h3>
+        </div>
+        <div class="metric-hero">43.8%</div>
+        <div class="metric-label">Average System Danger</div>
+        <p style="font-size: 13px; color: var(--text-dim); margin-top: 12px;">Top vulnerable assets requiring immediate refactoring:</p>
+        <div class="list">
+          <div class="list-item">
+            <span class="item-path">src/services/patient-record.manager.ts</span>
+            <span class="item-value text-danger">high · 94%</span>
+          </div>
+          <div class="list-item">
+            <span class="item-path">api/controllers/billing/v2/claims.js</span>
+            <span class="item-value text-danger">critical · 89%</span>
+          </div>
+          <div class="list-item">
+            <span class="item-path">infrastructure/cache/session-store.ts</span>
+            <span class="item-value text-warning">medium · 72%</span>
+          </div>
+          <div class="list-item">
+            <span class="item-path">frontend/app/dashboard/widgets/LiveMonitor.tsx</span>
+            <span class="item-value text-warning">elevated · 65%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">🏗️</span>
+          <h3>Architectural Integrity</h3>
+        </div>
+        <div class="metric-hero" style="color: var(--secondary);">17</div>
+        <div class="metric-label">Structural Violations</div>
+        <p style="font-size: 13px; color: var(--text-dim); margin-top: 12px;">Layer Distribution:</p>
+        <div class="list">
+          <div class="list-item">
+            <span>Domain / Core</span>
+            <span class="text-success">32%</span>
+          </div>
+          <div class="list-item">
+            <span>Application / Use Cases</span>
+            <span class="text-success">28%</span>
+          </div>
+          <div class="list-item">
+            <span>Infrastructure / Adapters</span>
+            <span class="text-warning">25%</span>
+          </div>
+          <div class="list-item">
+            <span>Presentation / UI</span>
+            <span class="text-dim">15%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">🛡️</span>
+          <h3>Security Boundary</h3>
+        </div>
+        <div class="metric-hero" style="color: #10b981;">76%</div>
+        <div class="metric-label">Auth Coverage</div>
+        <div class="risk-bar-container">
+           <div class="risk-bar" style="width: 76%; background: var(--success);"></div>
+        </div>
+        <div class="list">
+          <div class="list-item">
+            <span>Protected Endpoints</span>
+            <span class="text-success">41</span>
+          </div>
+          <div class="list-item">
+            <span>Exposed Surface</span>
+            <span class="text-danger">13</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exposed API Surface Details -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <span class="card-icon">🔓</span>
+        <h3>Exposed API Surface Detail</h3>
+      </div>
+      <div class="list">
+        <div class="list-item">
+          <span class="item-path">GET /api/public/patient/lookup</span>
+          <span class="badge badge-exposed">unprotected · PII leak risk</span>
+        </div>
+        <div class="list-item">
+          <span class="item-path">POST /api/v2/analytics/export</span>
+          <span class="badge badge-exposed">no auth · data dump</span>
+        </div>
+        <div class="list-item">
+          <span class="item-path">GET /api/audit/trail (legacy)</span>
+          <span class="badge badge-exposed">exposed internal</span>
+        </div>
+        <div class="list-item">
+          <span class="item-path">WS /realtime/events</span>
+          <span class="badge badge-protected">JWT validated</span>
+        </div>
+        <div class="list-item">
+          <span class="item-path">GET /api/health/detailed</span>
+          <span class="badge badge-protected">IP whitelist</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Contracts -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🔌</span>
+        <h3>Full-Stack Contract Integrity</h3>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px; margin: 0;">
+        <div>
+          <div class="metric-hero" style="font-size: 32px;">54</div>
+          <div class="metric-label">Backend Endpoints</div>
+        </div>
+        <div>
+          <div class="metric-hero" style="font-size: 32px;">48</div>
+          <div class="metric-label">Matched Callers</div>
+        </div>
+      </div>
+      <div class="risk-bar-container" style="height: 4px;">
+         <div class="risk-bar" style="width: 88.9%; background: var(--primary);"></div>
+      </div>
+      <p style="font-size: 12px; color: var(--text-dim);">Connection Rate: 88.9% of frontend calls verified against backend. <br> ⚠️ 6 unmapped endpoints — check /admin/reindex, /legacy/soap/*</p>
+    </div>
+
+    <div class="footer">
+      Generated by <b>CodeBrain Desktop v1.0</b> — The Neural Knowledge Map for Developers.
+    </div>
+  </div>
+</body>
+</html>

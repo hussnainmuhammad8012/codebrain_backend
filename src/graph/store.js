@@ -255,6 +255,7 @@ function removeDecision(decisionId) {
 }
 
 module.exports = {
+  getDb,
   saveGraph, loadGraph, getEdgesForProject, updateNode, removeNode, updateProjectInfo,
   createSession, updateSession, endSession, getActiveSessions, getSessionHistory,
   addDecision, getDecisions, removeDecision,

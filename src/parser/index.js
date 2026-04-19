@@ -116,6 +116,7 @@ function parseFile(absolutePath, projectRoot) {
     classes: parsed.classes,
     linesOfCode,
     fileSummary,
+    codeContent: code, // Required for AST analysis and reporting
     lastModified: fs.statSync(canonicalPath).mtimeMs,
   };
 }
