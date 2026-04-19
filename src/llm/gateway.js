@@ -154,7 +154,7 @@ async function callGemini(client, model, systemPrompt, messages) {
 
   const chat = genModel.startChat({
     history,
-    systemInstruction: systemPrompt,
+    systemInstruction: systemPrompt || 'You are CodeBrain, a helpful coding assistant.',
   });
 
   const result = await chat.sendMessage(lastUserMessage);

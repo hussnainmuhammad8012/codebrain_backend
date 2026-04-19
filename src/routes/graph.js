@@ -36,6 +36,9 @@ router.get('/', (req, res) => {
   });
 });
 
+const fs = require('fs');
+const path = require('path');
+
 router.get('/node/:nodeId(*)', (req, res) => {
   const projectId = getCurrentProjectId ? getCurrentProjectId() : null;
   if (!projectId) return res.status(400).json({ error: 'No project loaded' });
@@ -50,6 +53,16 @@ router.get('/node/:nodeId(*)', (req, res) => {
   const connectedEdges = graphData.edges.filter(
     e => e.source === nodeId || e.target === nodeId
   );
+
+  // Attempt to read the physical file to provide real-time source code
+  try {
+    const fullPath = path.join(graphData.project.path, node.relativePath);
+    if (fs.existsSync(fullPath)) {
+      node.codeContent = fs.readFileSync(fullPath, 'utf8');
+    }
+  } catch (err) {
+    console.error('Failed to read file content for node:', nodeId, err);
+  }
 
   res.json({ node, connectedEdges });
 });
