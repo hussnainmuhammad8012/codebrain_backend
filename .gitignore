@@ -8,6 +8,7 @@ codebrain.db-*
 *.sqlite3
 uploads/
 clones/
+scratch/
 coverage/
 *.log
 .DS_Store
